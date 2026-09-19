@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MTConnectDevices xmlns="urn:mtconnect.org:MTConnectDevices:2.0">
+  <Header creationTime="2026-01-05T12:00:00Z" sender="agent.example" instanceId="1767614400"
+          version="2.5.0.0" bufferSize="131072" assetBufferSize="1024" assetCount="0"/>
+  <Devices>
+    <Device id="d1" name="VMC-3Axis" uuid="VMC-3AXIS-001" sampleInterval="10">
+      <DataItems>
+        <DataItem category="EVENT" id="avail" name="avail" type="AVAILABILITY"/>
+      </DataItems>
+      <Components>
+        <Axes id="ax" name="base">
+          <Components>
+            <Linear id="x1" name="X">
+              <DataItems>
+                <DataItem category="SAMPLE" id="Xact" name="Xact" type="POSITION"
+                          subType="ACTUAL" units="MILLIMETER" nativeUnits="MILLIMETER"/>
+              </DataItems>
+            </Linear>
+            <Rotary id="c1" name="C">
+              <DataItems>
+                <DataItem category="SAMPLE" id="Sspeed" name="Sspeed" type="ROTARY_VELOCITY"
+                          subType="ACTUAL" units="REVOLUTION/MINUTE" nativeUnits="REVOLUTION/MINUTE"/>
+                <DataItem category="SAMPLE" id="Sload" name="Sload" type="LOAD" units="PERCENT"/>
+              </DataItems>
+            </Rotary>
+          </Components>
+        </Axes>
+        <Controller id="ctrl" name="controller">
+          <DataItems>
+            <DataItem category="EVENT" id="mode" name="mode" type="CONTROLLER_MODE"/>
+          </DataItems>
+          <Components>
+            <Path id="p1" name="path">
+              <DataItems>
+                <DataItem category="EVENT" id="exec" name="exec" type="EXECUTION"/>
+                <DataItem category="CONDITION" id="servo" name="servo" type="SYSTEM"/>
+              </DataItems>
+            </Path>
+          </Components>
+        </Controller>
+      </Components>
+    </Device>
+  </Devices>
+</MTConnectDevices>

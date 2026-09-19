@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MTConnectStreams xmlns="urn:mtconnect.org:MTConnectStreams:2.0">
+  <Header creationTime="2026-01-05T12:00:03Z" sender="agent.example" instanceId="1767614400"
+          version="2.5.0.0" bufferSize="131072" nextSequence="1024" firstSequence="512" lastSequence="1023"/>
+  <Streams>
+    <DeviceStream name="VMC-3Axis" uuid="VMC-3AXIS-001">
+      <ComponentStream component="Linear" name="X" componentId="x1">
+        <Samples>
+          <Position dataItemId="Xact" name="Xact" subType="ACTUAL"
+                    timestamp="2026-01-05T12:00:02.871Z" sequence="1020">123.4567</Position>
+        </Samples>
+      </ComponentStream>
+      <ComponentStream component="Rotary" name="C" componentId="c1">
+        <Samples>
+          <RotaryVelocity dataItemId="Sspeed" name="Sspeed" subType="ACTUAL"
+                          timestamp="2026-01-05T12:00:02.880Z" sequence="1021">0</RotaryVelocity>
+          <Load dataItemId="Sload" name="Sload"
+                timestamp="2026-01-05T12:00:02.880Z" sequence="1022">UNAVAILABLE</Load>
+        </Samples>
+      </ComponentStream>
+      <ComponentStream component="Path" name="path" componentId="p1">
+        <Events>
+          <Execution dataItemId="exec" name="exec"
+                     timestamp="2026-01-05T12:00:01.500Z" sequence="1018">ACTIVE</Execution>
+        </Events>
+        <Condition>
+          <Normal dataItemId="servo" type="SYSTEM"
+                  timestamp="2026-01-05T12:00:00.100Z" sequence="1019"/>
+        </Condition>
+      </ComponentStream>
+    </DeviceStream>
+  </Streams>
+</MTConnectStreams>

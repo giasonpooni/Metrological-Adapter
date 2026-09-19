@@ -1,0 +1,95 @@
+{
+  "claim_scope": "record-integrity-only",
+  "device_name": "VMC-3Axis",
+  "device_uuid": "VMC-3AXIS-001",
+  "header": {
+    "buffer_size": 131072,
+    "creation_time": "2026-01-05T12:00:00Z",
+    "first_sequence": null,
+    "instance_id": "1767614400",
+    "last_sequence": null,
+    "next_sequence": null,
+    "sender": "agent.example",
+    "version": "2.5.0.0"
+  },
+  "items": [
+    {
+      "category": "SAMPLE",
+      "component_path": "Axes[base]/Rotary[C]",
+      "data_item_id": "Sload",
+      "name": "Sload",
+      "native_units": null,
+      "sub_type": null,
+      "type": "LOAD",
+      "units": "PERCENT"
+    },
+    {
+      "category": "SAMPLE",
+      "component_path": "Axes[base]/Rotary[C]",
+      "data_item_id": "Sspeed",
+      "name": "Sspeed",
+      "native_units": "REVOLUTION/MINUTE",
+      "sub_type": "ACTUAL",
+      "type": "ROTARY_VELOCITY",
+      "units": "REVOLUTION/MINUTE"
+    },
+    {
+      "category": "SAMPLE",
+      "component_path": "Axes[base]/Linear[X]",
+      "data_item_id": "Xact",
+      "name": "Xact",
+      "native_units": "MILLIMETER",
+      "sub_type": "ACTUAL",
+      "type": "POSITION",
+      "units": "MILLIMETER"
+    },
+    {
+      "category": "EVENT",
+      "component_path": "VMC-3AXIS-001",
+      "data_item_id": "avail",
+      "name": "avail",
+      "native_units": null,
+      "sub_type": null,
+      "type": "AVAILABILITY",
+      "units": null
+    },
+    {
+      "category": "EVENT",
+      "component_path": "Controller[controller]/Path[path]",
+      "data_item_id": "exec",
+      "name": "exec",
+      "native_units": null,
+      "sub_type": null,
+      "type": "EXECUTION",
+      "units": null
+    },
+    {
+      "category": "EVENT",
+      "component_path": "Controller[controller]",
+      "data_item_id": "mode",
+      "name": "mode",
+      "native_units": null,
+      "sub_type": null,
+      "type": "CONTROLLER_MODE",
+      "units": null
+    },
+    {
+      "category": "CONDITION",
+      "component_path": "Controller[controller]/Path[path]",
+      "data_item_id": "servo",
+      "name": "servo",
+      "native_units": null,
+      "sub_type": null,
+      "type": "SYSTEM",
+      "units": null
+    }
+  ],
+  "not_claimed": [
+    "an inventory is not a calibration certificate",
+    "declared units are the device's, not converted to SI here",
+    "a probe says what exists, not that any value is available"
+  ],
+  "provenance": "synthetic MTConnect 2.x probe fixture, not a plant endpoint and not a vendor demo agent. Shipped so the DataItem inventory shape is reviewable without a machine. A real device replaces this file; it does not edit it.",
+  "schema": "rci-mtconnect-declaration-v1",
+  "source_url": "http://agent.example:5000/probe"
+}
