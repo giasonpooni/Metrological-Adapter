@@ -3,7 +3,8 @@ name = "retrofitted-computational-instrumentation"
 version = "0.1.0"
 description = "Measurement-chain contract for retrofitted instruments."
 readme = "README.md"
-license = "MIT"
+license = "MPL-2.0"
+license-files = ["LICENSE", "LICENSE-MIT", "LICENSE-POLICY.md"]
 requires-python = ">=3.12"
 dependencies = ["numpy>=2.0"]
 

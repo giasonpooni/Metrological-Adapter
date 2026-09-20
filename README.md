@@ -71,3 +71,10 @@ matching digest nor a successful computation establishes calibration
 traceability, electrical compatibility, a certified device or physical truth.
 JSPT is not imported by this host implementation. No hardware acquisition,
 observer or proof runtime is supplied.
+
+## License
+
+Proposed original-project license: MPL-2.0, pending review. See [LICENSE](LICENSE)
+and [LICENSE-POLICY.md](LICENSE-POLICY.md). Prior MIT grants, including the
+separately published CIW adapter branch, remain intact; see
+[LICENSE-MIT](LICENSE-MIT).
