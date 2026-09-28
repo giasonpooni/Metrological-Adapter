@@ -1,0 +1,170 @@
+name: Combined synthetic and RCI view qualification
+on:
+  pull_request:
+    paths: ['.github/workflows/synthetic-view-composition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f863bdd69d49224e0cdc871943bbb052e5b0a975
+          path: rci
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: giasonpooni/Notations-Engineering-Terminal
+          ref: fd35fc091ea1d58be38e44cc5cf5c85249b541fa
+          path: net
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: giasonpooni/Fluid-State-Reconstruction-Testbed
+          ref: 09a756dd9cdd3a9bb6cb14b5cd498f6259937ac2
+          path: fsrt
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: giasonpooni/Geospatial-Systems-Compiler
+          ref: 37350cb0835653991e0722ca68a1a6d7afac4225
+          path: gsc
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+          cache: npm
+          cache-dependency-path: gsc/package-lock.json
+      - name: Verify byte-identical inherited additions and retain composition identity
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,subprocess,hashlib
+          root=pathlib.Path('net'); retained=[]
+          for base,head,count in [('177b8f000df791d33ec612d80c1b81c4f681e306','ef4c55361b05740f6c58d1a2c065633481e4a1ad',5),('e6b8809b13988caa43c6df51d38230c365e7526d','76075f9fa2235c109f800fd9d38a10cb6131c877',13)]:
+              subprocess.run(['git','fetch','origin',head],cwd=root,check=True)
+              paths=subprocess.check_output(['git','diff','--name-status',base,head],cwd=root,text=True).splitlines()
+              assert len(paths)==count
+              for entry in paths:
+                  status,path=entry.split('\t');assert status=='A'
+                  actual=(root/path).read_bytes();expected=subprocess.check_output(['git','show',head+':'+path],cwd=root)
+                  assert actual==expected,path
+                  retained.append({'path':path,'source':head,'sha256':hashlib.sha256(actual).hexdigest()})
+          refs={name:subprocess.check_output(['git','rev-parse','HEAD'],cwd=name,text=True).strip() for name in ('net','gsc','rci','fsrt')}
+          pathlib.Path(os.environ['RUNNER_TEMP'],'composition.json').write_text(json.dumps({'revisions':refs,'unchanged_additions':retained},indent=2))
+          PY
+      - name: Provision unchanged engine versions
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          cd "$RUNNER_TEMP/tools"
+          curl --fail --location --retry 2 -o godot.zip https://github.com/godotengine/godot-builds/releases/download/4.5.2-stable/Godot_v4.5.2-stable_linux.x86_64.zip
+          echo '87f6e6be292929e363d15ed9052f277b2ba4e95ed994e1e099048097be2dfd03  godot.zip' | sha256sum --check
+          unzip -q godot.zip
+          chmod +x Godot_v4.5.2-stable_linux.x86_64
+          echo "GODOT_BIN=$RUNNER_TEMP/tools/Godot_v4.5.2-stable_linux.x86_64" >> "$GITHUB_ENV"
+          curl --fail --location --retry 2 -O https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
+          curl --fail --location --retry 2 -O https://download.blender.org/release/Blender4.5/blender-4.5.3.sha256
+          grep ' blender-4.5.3-linux-x64.tar.xz$' blender-4.5.3.sha256 | sha256sum --check
+          tar -xf blender-4.5.3-linux-x64.tar.xz
+          rustup toolchain install 1.96.0 --profile minimal
+      - run: python -m pip install -e './net[dev]' build
+      - name: Combined source contract and Session tests
+        working-directory: net
+        run: >-
+          python -m pytest -q tests/test_interactive_contract.py tests/test_interactive_session.py
+          tests/test_simulated_fsrt.py tests/test_covariance_records.py tests/test_covariance_artifacts.py
+          tests/test_fsrt_view.py tests/test_simulated_fsrt_view.py -o addopts= --junitxml=${{ runner.temp }}/combined-contracts.xml
+      - name: Actual Godot to FSRT synthetic observation campaign
+        working-directory: net
+        env:
+          CIW_FSRT_REPO: ${{ github.workspace }}/fsrt
+          CIW_SIMULATED_FSRT_OUT: ${{ runner.temp }}/simulated-fsrt-evidence
+        run: python -m pytest -q validation/simulated_fsrt_integration.py -o addopts= --junitxml=${{ runner.temp }}/simulated-fsrt.xml
+      - name: Actual unchanged RCI to FSRT legacy views
+        working-directory: net
+        env:
+          CIW_RCI_REPO: ${{ github.workspace }}/rci
+          CIW_FSRT_REPO: ${{ github.workspace }}/fsrt
+          CIW_FSRT_VIEW_OUT: ${{ runner.temp }}/legacy-views
+        run: python -m pytest -q validation/fsrt_view_integration.py -o addopts= --junitxml=${{ runner.temp }}/legacy-views.xml
+      - name: Export synthetic observations without providers
+        working-directory: net
+        env:
+          CIW_SYNTHETIC_VIEW_FIXTURES: ${{ runner.temp }}/simulated-fsrt-evidence
+          CIW_SYNTHETIC_VIEW_OUT: ${{ runner.temp }}/synthetic-views
+        run: python -m pytest -q validation/simulated_fsrt_view_integration.py -o addopts= --junitxml=${{ runner.temp }}/synthetic-export.xml
+      - name: Require all Python cases with zero skips
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os,pathlib,xml.etree.ElementTree as ET
+          for path,count in [('combined-contracts.xml',180),('simulated-fsrt.xml',14),('legacy-views.xml',19),('synthetic-export.xml',21)]:
+              suites=list(ET.parse(pathlib.Path(os.environ['RUNNER_TEMP'],path)).getroot().iter('testsuite'))
+              assert sum(int(s.attrib['tests']) for s in suites)==count,path
+              assert all(int(s.attrib[k])==0 for s in suites for k in ('failures','errors','skipped')),path
+          PY
+      - name: Actual existing Blender Godot Bevy projectile campaign on combined source
+        working-directory: net
+        shell: bash
+        run: |
+          cargo +1.96.0 build --release --manifest-path tools/interactive-simulation/bevy/Cargo.toml
+          cargo +1.96.0 build --release --locked --manifest-path tools/interactive-simulation/bevy/Cargo.toml
+          python scripts/check_interactive_simulation.py --blender "$RUNNER_TEMP/tools/blender-4.5.3-linux-x64/blender" --godot "$GODOT_BIN" --bevy tools/interactive-simulation/bevy/target/release/ciw-bevy-projectile --output-dir "$RUNNER_TEMP/interactive-native"
+      - run: python -m build --wheel
+        working-directory: net
+      - run: npm ci
+        working-directory: gsc
+      - name: Old and new TypeScript readers on actual exports
+        working-directory: gsc
+        env:
+          FSRT_VIEW_FIXTURES: ${{ runner.temp }}/legacy-views
+          SIMULATED_FSRT_VIEW_FIXTURES: ${{ runner.temp }}/synthetic-views
+        shell: bash
+        run: |
+          node scripts/check-polyglot-view.mjs | tee "$RUNNER_TEMP/native-view-tests.log"
+          node scripts/check-fsrt-view.mjs | tee "$RUNNER_TEMP/legacy-reader-tests.log"
+          node scripts/check-simulated-fsrt-view.mjs | tee "$RUNNER_TEMP/synthetic-reader-tests.log"
+      - run: npm run build
+        working-directory: gsc
+      - run: npx playwright install --with-deps chromium
+        working-directory: gsc
+      - name: Original and new browser views on the same source state
+        working-directory: gsc
+        env:
+          FSRT_VIEW_FIXTURES: ${{ runner.temp }}/legacy-views
+          SIMULATED_FSRT_VIEW_FIXTURES: ${{ runner.temp }}/synthetic-views
+          SIMULATED_FSRT_BROWSER_OUT: ${{ runner.temp }}/browser-evidence
+        shell: bash
+        run: |
+          node validation/numerics-browser.mjs
+          node validation/fsrt-browser.mjs
+          node validation/simulated-fsrt-browser.mjs | tee "$RUNNER_TEMP/synthetic-browser.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: private-combined-synthetic-view-evidence
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/composition.json
+            ${{ runner.temp }}/combined-contracts.xml
+            ${{ runner.temp }}/simulated-fsrt.xml
+            ${{ runner.temp }}/legacy-views.xml
+            ${{ runner.temp }}/synthetic-export.xml
+            ${{ runner.temp }}/synthetic-views
+            ${{ runner.temp }}/legacy-views
+            ${{ runner.temp }}/simulated-fsrt-evidence
+            ${{ runner.temp }}/interactive-native
+            ${{ runner.temp }}/browser-evidence
+            ${{ runner.temp }}/*-tests.log
+            ${{ runner.temp }}/synthetic-browser.log
+            net/dist/*.whl
+            net/tools/interactive-simulation/bevy/Cargo.lock
