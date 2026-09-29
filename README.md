@@ -2,6 +2,14 @@
 
 **Turn declared sensor observations into measurement records with explicit quality, calibration and uncertainty.**
 
+## Notation Systems and this instrument
+
+**Notation Systems develops evidence-backed industrial intelligence and computational instrumentation, connecting domain expertise and observations to bounded, inspectable work.** Its domains remain **PAYLOAD** (physical operations, facilities, materials and logistics, including Caravan), **LANDSHARK** (land/site and spatial constraints), and **TRADEWIND** (contracts, prices and exposure). PayloadOS/ESM govern industrial evidence/state; Dossier Services packages scoped service outputs.
+
+This instrument owns **host-side measurement-chain records**, keeping raw observations, indicated values, calibration and quality distinct. [Notations Systems Terminal (NET)](https://github.com/giasonpooni/Notations-Systems-Terminal) coordinates typed work without absorbing measurement semantics. NET / `net` / `ciw` and the existing RCI record identities remain intact. The current repository is `Sensing-Metrology-Adapter`; older names and pins below remain compatibility context.
+
+The intended expertise-amplification workflow is **expert input → reviewed specification → bounded execution → observations and checks → authorized integration/release**. Manufacturing, robotics, materials, GIS/remote sensing, DSP and analytics are workload families, not completed adapters. Cartesian Graphics is the firm's games/graphics/physics/simulation label; 1792 is a reference workload, not sensor or calibration qualification. Evidence, operation, execution, result and verification stay distinct. General capture and dependency-aware rebuilding remain targets; logical containers are not OS security sandboxes. This README adds no firmware, hardware permission, CLI or numerical operation. Preserve existing licences and validate useful output against human effort, cost, rework and the actual measurement chain.
+
 | NET micro-tool | Identity and scope |
 | --- | --- |
 | User-facing name | **Sensor Adapter** |
