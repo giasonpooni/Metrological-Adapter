@@ -1,83 +1,125 @@
-# Retrofitted Computational Instrumentation
+# Sensor Adapter
 
-Preserve the useful physical instrument. Modernize acquisition. Make the
-whole measurement chain serviceable and reconstructible.
+**Turn declared sensor observations into measurement records with explicit quality, calibration and uncertainty.**
 
-This repository is the first host increment of that contract. It is not a
-universal device platform and it is not a flashing image.
+| NET micro-tool | Identity and scope |
+| --- | --- |
+| User-facing name | **Sensor Adapter** |
+| Proposed NET operation family | `measure.sensor` |
+| Implementation repository | `Retrofitted-Computational-Instrumentation` |
+| Existing provider | Retrofitted Computational Instrumentation / RCI |
+| Current boundary | Python host-side measurement records and simulated acquisition; no deployable acquisition firmware |
 
-The first assembly happens to be a bench displacement stand. The contract
-is for manufacturing, infrastructure, agri-food, and logistics instruments:
-one declared chain from raw counts to a qualified record. BIM is a consumer
-of those records, not the owner of the sample.
+`measure.sensor` is the agreed NET-facing name, not a newly installed command or
+proof that an arbitrary sensor, engine or telemetry source is supported. Use the
+existing examples below. **Calibration** (`measure.calibrate`) remains the
+separate tool for calibration and uncertainty-budget operations; this adapter
+preserves the declared measurement chain and raw observations.
 
-## First increment
+Repository URLs, packages, record schemas and evidence identities are unchanged.
+NET owns session composition and dispatch; this provider retains its measurement
+semantics. Evidence, operation specifications, execution attempts and verification
+records remain distinct. Existing notices and licensing terms are unchanged.
 
-One declared assembly:
+Part of **Notation Systems Inc's computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
-- board: LILYGO T-Display-S3 (profile only; GPIO15 is power enable)
-- interface: simulated bridge counts (electrical compatibility is not inferred)
-- instrument: displacement indication on a hand-operated stand
-- installation: bench fixture
-- calibration: `y = 0.01 * (raw - 0)` mm, declared, cited as prototype
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) · [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
-The laptop produces a replayable JSONL log. Inference is `not_run`.
-A retry does not create a second observation. A disconnect does not become zero.
+Python host-side records for a declared measurement chain: assembly metadata,
+raw observations, calibration, quality status, uncertainty and replayable logs.
 
-An additive [CIW subprocess adapter](docs/ciw-adapter-v1.md) now transports
-immutable raw evidence, explicitly bound calibration, and full first-order
+## Organization
+
+**Notation Systems Inc** is the parent organization: a scientific computing and systems engineering company developing computational instruments, software and interactive environments for understanding and building physical and virtual systems.
+
+The company's development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation and execution, from materials and machines to interactive worlds.
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics, world building, interactive environments and gameplay simulation. |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication and production systems. |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials and simulation. |
+
+**Repository role:** Sensor Adapter contributes host side measurement records and simulated acquisition to **Notations Laboratories**, supporting the measurement foundation for **Notations Manufacturing**. Broader machinery integration and sensor fusion require acquisition implementations, calibrated measurements, uncertainty characterization, repeatable validation and documented operating envelopes.
+
+## CIW calibration adapters
+
+The additive [CIW subprocess adapter](docs/ciw-adapter-v1.md) transports
+immutable raw evidence, explicitly bound calibration and full first-order
 covariance to the workbench. RCI retains domain ownership; CIW retains
-execution and result identities. Missing, expired-at-acquisition, or
+execution and result identities. Missing, expired-at-acquisition or
 mismatched calibration yields a refusal with no result.
 
-The additive [v2 covariance-basis contract](docs/ciw-adapter-v2.md) declares
-fitting, reference-standard, and shared-systematic inclusion, prevents
-unsupported independent addition, and commits immutable acquisition-time
-applicability. Existing v1 requests and output bytes remain supported.
+The [v2 covariance-basis contract](docs/ciw-adapter-v2.md) declares fitting,
+reference-standard and shared-systematic inclusion, prevents unsupported
+independent addition and commits immutable acquisition-time applicability.
+Existing v1 requests and output bytes remain supported.
 
+## Implemented scope
+
+The included example uses a simulated displacement bench. Its assembly declares
+a LILYGO T-Display-S3 board profile, simulated bridge counts, an installation
+binding and the prototype conversion `y = 0.01 * (raw - 0)` mm. This is host-side
+software; no deployable acquisition firmware is included and electrical
+compatibility is not inferred from the board declaration.
+
+Raw observations and indicated values remain distinct. Acquisition, timing,
+calibration and inference have separate status fields. A disconnected channel
+produces unavailable values; a repeated delivery keeps the same observation
+identity. The example's inference status is `not_run`.
+
+## Host-side measurement workflow
+
+```mermaid
+flowchart TD
+    Assembly["Assembly and calibration declaration"] --> Acquire["Acquire simulated sample"]
+    Raw["Raw sample or unavailable input"] --> Acquire
+    Acquire --> Observation["Observation record"]
+    Observation --> Values["Raw and indicated values kept distinct"]
+    Observation --> Quality["Four quality dimensions"]
+    Observation --> Delivery["Outbox and delivery attempt"]
+    Delivery --> Receiver["Receiver keyed by observation ID"]
+    Receiver --> Log["Replayable JSONL log"]
+    Observation --> Digest["Observation commitment"]
 ```
-Physical sensor or mechanism
-        |
-        v
-Acquired raw signal
-        |
-        v
-Declared conversion y = g(r; theta)
-        |
-        v
-Qualified measurement (four status dimensions)
-        |
-        v
-Laptop log / later observer
-```
+
+Solid arrows describe the implemented host example. Missing acquisition remains
+unavailable; retries preserve the observation identity while recording separate
+delivery attempts. The commitment excludes delivery metadata. Calibration
+parameters and uncertainty are declarations, and the example's inference status
+remains `not_run`. See the [Instrumentation diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## Run
 
-Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/). From a fresh checkout:
+Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/giasonpooni/Retrofitted-Computational-Instrumentation.git
+git clone https://github.com/atomtrapping/Notations-Metrology-Adapter.git
 cd Retrofitted-Computational-Instrumentation
 uv run --python 3.12 --dev python -m pytest
 uv run --python 3.12 python examples/displacement_bench.py
 ```
 
-Alternatively, in an activated Python 3.12-or-newer virtual environment, run
-`python -m pip install -e . pytest`, then `python -m pytest` and
-`python examples/displacement_bench.py`. The example writes
-`results/displacement_bench.jsonl` and `results/displacement_commitments.jsonl`.
-All observations in these files are simulated.
+Alternatively, in an activated Python 3.12-or-newer environment:
 
-Pinned host-stand-in digests live in
-[`validation/rci-displacement-digests-v1.json`](validation/rci-displacement-digests-v1.json).
-They test the record format. They are not field millimetres.
+```bash
+python -m pip install -e . pytest
+python -m pytest
+python examples/displacement_bench.py
+```
 
-## Bind a record in the CSE harness
+The example writes `results/displacement_bench.jsonl` and
+`results/displacement_commitments.jsonl`. All observations are simulated.
+[Reference digests](validation/rci-displacement-digests-v1.json) exercise the
+record encoding; they are not field measurements. The separate
+[`displacement_budget.py`](examples/displacement_budget.py) example exercises
+explicit uncertainty-budget components.
 
-This repo never proves. CSE never treats a millimetre as `YieldStrengthMPa`,
-a lot code, or a cold-store temperature. After you have an
-`rci-evidence-commitment-v1` JSON object, run the following **from an installed
-CSE checkout** (the `gat` CLI and disposition fixture belong to that repository):
+## Record commitment interoperability
+
+An `rci-evidence-commitment-v1` JSON record carries an observation digest. From
+a separately installed CSE checkout, its experiment harness can bind that
+commitment:
 
 ```bash
 python -m gat.demo.experiment_harness \
@@ -86,27 +128,31 @@ python -m gat.demo.experiment_harness \
   -o out/harness-bundle.json
 ```
 
-The harness stores the digest on a project space. Quality flags stay on
-the observation. JSPT is not imported here. Firmware remains C (ESP-IDF)
-when it exists.
+The `gat` command and disposition fixture belong to that separate repository.
+Binding a digest does not establish that the observation measures a beam,
+material property, process pressure or another consumer-specific quantity.
 
-## What this release does not claim
+## Contracts and limits
 
-- That the simulated counts are an LVDT or load cell.
-- That a camera reading of a dial is process pressure.
-- That the conversion is traceable.
-- That firmware on the S3 is implemented. See `firmware/CONTRACT.md`.
-- That a bound digest is a beam observation or a food-safety record.
+- [Measurement records and validation invariants](docs/KERNEL.md)
+- [Implemented data flow](docs/MAP.md)
+- [Invariant-corpus record](docs/invariant-corpus-cite-v1.md)
+- [Validation status](validation/STATUS.md)
 
-Language ownership is in `docs/KERNEL.md`. Python owns this contract.
-C owns the future acquisition runtime. Julia does not sit above either.
-JSPT owns A2-A5 and is not imported here.
+The conversion and uncertainty are declared prototype assumptions. Neither a
+matching digest nor a successful computation establishes calibration
+traceability, electrical compatibility, a certified device or physical truth.
+JSPT is not imported by this host implementation. No hardware acquisition,
+observer or proof runtime is supplied.
 
-## Portfolio
+## Instrument role
 
-Notation Systems. Companion mathematical tools stay in their own repos
-and consume records from this contract; they do not own the sample.
+This instrument owns host-side measurement-chain records. [Notations Systems Terminal](https://github.com/atomtrapping/Notations-Systems-Terminal) coordinates supported workflows without absorbing its measurement semantics. NET / `net` / `ciw` and RCI record identities remain intact. Notations Gaming develops interactive worlds, simulation technology and digital IP with separate creative state and approval. Public-interest tooling and private creative work do not themselves change legal status, ownership or licences. [Current organization](#organization).
 
-- [CSE domain map](https://github.com/giasonpooni/Construction-State-Estimator-for-BIM/blob/main/docs/domain-v1.md)
-- [CSE experiment harness](https://github.com/giasonpooni/Construction-State-Estimator-for-BIM/blob/main/docs/experiment-harness-v1.md)
-- [JSPT](https://github.com/giasonpooni/Jacobian-Sensitivity-Propagation-Testbed) owns the chart law, not the bench.
+## Research profile
+
+**Question:** what must a measurement record preserve as it passes through acquisition, conversion, delivery and reuse? The simulated bench provides a bounded specimen for missing data, repeated delivery, quality dimensions and source identity.
+
+Test record fidelity and failure behavior before claiming hardware capability. Compare uncertainty assumptions and lineage under explicitly defined handoffs; measure serialization, replay and human review cost separately. A hash authenticates neither the instrument nor its calibration. Broader composition theory and physical validation remain separate work.
+
+[Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md). Additional Python/Julia/Rust/C++ or CUDA providers require their own implemented contracts and qualification; this profile installs none.
