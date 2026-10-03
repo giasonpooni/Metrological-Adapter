@@ -131,3 +131,15 @@ matching digest nor a successful computation establishes calibration
 traceability, electrical compatibility, a certified device or physical truth.
 JSPT is not imported by this host implementation. No hardware acquisition,
 observer or proof runtime is supplied.
+
+## Instrument role
+
+This instrument owns host-side measurement-chain records. [Notations Systems Terminal](https://github.com/atomtrapping/Notations-Systems-Terminal) coordinates supported workflows without absorbing its measurement semantics. NET / `net` / `ciw` and RCI record identities remain intact. Notations Gaming develops interactive worlds, simulation technology and digital IP with separate creative state and approval. Public-interest tooling and private creative work do not themselves change legal status, ownership or licences. [Current organization](#organization).
+
+## Research profile
+
+**Question:** what must a measurement record preserve as it passes through acquisition, conversion, delivery and reuse? The simulated bench provides a bounded specimen for missing data, repeated delivery, quality dimensions and source identity.
+
+Test record fidelity and failure behavior before claiming hardware capability. Compare uncertainty assumptions and lineage under explicitly defined handoffs; measure serialization, replay and human review cost separately. A hash authenticates neither the instrument nor its calibration. Broader composition theory and physical validation remain separate work.
+
+[Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md). Additional Python/Julia/Rust/C++ or CUDA providers require their own implemented contracts and qualification; this profile installs none.
