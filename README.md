@@ -30,15 +30,17 @@ raw observations, calibration, quality status, uncertainty and replayable logs.
 
 ## Organization
 
-**Notation Systems Inc** is the parent organization.
+**Notation Systems Inc** is the parent organization: a scientific computing and systems engineering company developing computational instruments, software and interactive environments for understanding and building physical and virtual systems.
+
+The company's development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation and execution, from materials and machines to interactive worlds.
 
 | Division | Focus |
 | --- | --- |
-| **Notations Gaming** | Games, graphics and interactive worlds. |
-| **Notations Manufacturing** | Industrial design, materials and manufacturing systems. |
-| **Notations Laboratories** | Research, scientific computing, simulation and experimental validation. |
+| **Notations Gaming** | Games, graphics, world building, interactive environments and gameplay simulation. |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication and production systems. |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials and simulation. |
 
-This repository contributes measurement and sensor adaptation tools to **Notations Laboratories**, supporting machine integration in **Notations Manufacturing**.
+**Repository role:** Sensor Adapter contributes host side measurement records and simulated acquisition to **Notations Laboratories**, supporting the measurement foundation for **Notations Manufacturing**. Broader machinery integration and sensor fusion require acquisition implementations, calibrated measurements, uncertainty characterization, repeatable validation and documented operating envelopes.
 
 ## Implemented scope
 
