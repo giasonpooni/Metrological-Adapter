@@ -21,12 +21,24 @@ NET owns session composition and dispatch; this provider retains its measurement
 semantics. Evidence, operation specifications, execution attempts and verification
 records remain distinct. Existing notices and licensing terms are unchanged.
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
+Part of **Notation Systems Inc's computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
 [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 Python host-side records for a declared measurement chain: assembly metadata,
 raw observations, calibration, quality status, uncertainty and replayable logs.
+
+## Organization
+
+**Notation Systems Inc** is the parent organization.
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics and interactive worlds. |
+| **Notations Manufacturing** | Industrial design, materials and manufacturing systems. |
+| **Notations Laboratories** | Research, scientific computing, simulation and experimental validation. |
+
+This repository contributes measurement and sensor adaptation tools to **Notations Laboratories**, supporting machine integration in **Notations Manufacturing**.
 
 ## Implemented scope
 
