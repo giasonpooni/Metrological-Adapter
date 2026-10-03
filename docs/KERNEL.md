@@ -40,7 +40,7 @@ conversion checks method and declared raw range; a status of `applicable` does
 not authenticate the calibration citation, confirm an installation, or prove
 physical accuracy. A changed declaration applies to later observations and
 does not rewrite prior records. The dotted edge marks that physical validation
-is outside this host computation. See the [Instrumentation diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
+is outside this host computation. See the [Instrumentation diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## Observation and delivery identity
 

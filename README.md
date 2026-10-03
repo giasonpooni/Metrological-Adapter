@@ -23,7 +23,7 @@ records remain distinct. Existing notices and licensing terms are unchanged.
 
 Part of **Notation Systems Inc's computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) · [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 Python host-side records for a declared measurement chain: assembly metadata,
 raw observations, calibration, quality status, uncertainty and replayable logs.
@@ -74,14 +74,14 @@ Solid arrows describe the implemented host example. Missing acquisition remains
 unavailable; retries preserve the observation identity while recording separate
 delivery attempts. The commitment excludes delivery metadata. Calibration
 parameters and uncertainty are declarations, and the example's inference status
-remains `not_run`. See the [Instrumentation diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md).
+remains `not_run`. See the [Instrumentation diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## Run
 
 Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/giasonpooni/Retrofitted-Computational-Instrumentation.git
+git clone https://github.com/atomtrapping/Notations-Metrology-Adapter.git
 cd Retrofitted-Computational-Instrumentation
 uv run --python 3.12 --dev python -m pytest
 uv run --python 3.12 python examples/displacement_bench.py
