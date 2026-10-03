@@ -42,6 +42,19 @@ The company's development direction connects measurement, state estimation and s
 
 **Repository role:** Sensor Adapter contributes host side measurement records and simulated acquisition to **Notations Laboratories**, supporting the measurement foundation for **Notations Manufacturing**. Broader machinery integration and sensor fusion require acquisition implementations, calibrated measurements, uncertainty characterization, repeatable validation and documented operating envelopes.
 
+## CIW calibration adapters
+
+The additive [CIW subprocess adapter](docs/ciw-adapter-v1.md) transports
+immutable raw evidence, explicitly bound calibration and full first-order
+covariance to the workbench. RCI retains domain ownership; CIW retains
+execution and result identities. Missing, expired-at-acquisition or
+mismatched calibration yields a refusal with no result.
+
+The [v2 covariance-basis contract](docs/ciw-adapter-v2.md) declares fitting,
+reference-standard and shared-systematic inclusion, prevents unsupported
+independent addition and commits immutable acquisition-time applicability.
+Existing v1 requests and output bytes remain supported.
+
 ## Implemented scope
 
 The included example uses a simulated displacement bench. Its assembly declares
