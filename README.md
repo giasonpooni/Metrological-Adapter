@@ -1,4 +1,4 @@
-# Sensor Adapter
+# Metrological Adapter
 
 **Turn declared sensor observations into measurement records with explicit quality, calibration and uncertainty.**
 
